@@ -1,0 +1,56 @@
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*
+
+# IDEs and Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Web (Next.js / Node.js)
+gudoknamu-web/node_modules/
+gudoknamu-web/.next/
+gudoknamu-web/out/
+gudoknamu-web/build/
+gudoknamu-web/.pnp
+gudoknamu-web/.pnp.js
+gudoknamu-web/coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# API (Spring Boot / Kotlin / Gradle)
+gudoknamu-api/.gradle/
+gudoknamu-api/build/
+gudoknamu-api/out/
+gudoknamu-api/bin/
+gudoknamu-api/logs/
+gudoknamu-api/logs/*
+!gudoknamu-api/gradle/wrapper/gradle-wrapper.jar
+
+# AI (Python)
+gudoknamu-ai/__pycache__/
+gudoknamu-ai/*.py[cod]
+gudoknamu-ai/*$py.class
+gudoknamu-ai/venv/
+gudoknamu-ai/.venv/
+gudoknamu-ai/env/
+gudoknamu-ai/pip-log.txt
+gudoknamu-ai/pip-delete-this-directory.txt
+gudoknamu-ai/celerybeat-schedule
+gudoknamu-ai/celerybeat.pid
