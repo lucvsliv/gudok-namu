@@ -14,6 +14,7 @@ export default function LoginPage() {
     e.preventDefault();
     try {
       const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
+      alert("접속 시도 주소: " + apiUrl);
       const response = await fetch(`${apiUrl}/api/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -27,8 +28,8 @@ export default function LoginPage() {
       } else {
         alert("이메일 또는 비밀번호가 일치하지 않습니다.");
       }
-    } catch (error) {
-      alert("네트워크 오류가 발생했습니다.");
+    } catch (error: any) {
+      alert("네트워크 오류: " + error.message);
     }
   };
 

@@ -47,7 +47,7 @@ export function PasswordChangeModal({ isOpen, onClose }: PasswordChangeModalProp
 
     try {
       await axios.put(
-        "http://localhost:8080/api/auth/password",
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"}/api/auth/password`,
         {
           currentPassword,
           newPassword

@@ -46,7 +46,7 @@ export function PaymentHistoryModal({
     queryFn: async () => {
       if (!subscriptionId) return [];
       const response = await axios.get(
-        `http://localhost:8080/api/subscriptions/${subscriptionId}/payments`,
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"}/api/subscriptions/${subscriptionId}/payments`,
         {
           headers: getApiHeaders(),
         }

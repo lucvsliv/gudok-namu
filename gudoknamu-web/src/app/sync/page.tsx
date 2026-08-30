@@ -71,7 +71,7 @@ export default function SubscriptionManagementPage() {
   const { data: subscriptions, isLoading, refetch } = useQuery<Subscription[]>({
     queryKey: ["subscriptions"],
     queryFn: async () => {
-      const response = await axios.get("http://localhost:8080/api/subscriptions", {
+      const response = await axios.get(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"}/api/subscriptions`, {
         headers: getApiHeaders()
       });
       return response.data;
@@ -177,7 +177,7 @@ export default function SubscriptionManagementPage() {
         };
       });
 
-      await axios.post("http://localhost:8080/api/subscriptions/bulk", requests, {
+      await axios.post(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"}/api/subscriptions/bulk`, requests, {
         headers: getApiHeaders()
       });
 
@@ -198,7 +198,7 @@ export default function SubscriptionManagementPage() {
     const formData = new FormData(e.currentTarget);
 
     try {
-      await axios.post("http://localhost:8080/api/subscriptions", {
+      await axios.post(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"}/api/subscriptions`, {
         serviceName: formData.get("name") as string,
         category: formData.get("category") as string,
         amount: parseInt(formData.get("amount") as string),
@@ -846,14 +846,14 @@ export default function SubscriptionManagementPage() {
                         billingCycle: formData.get("billingCycle"),
                         nextBillingDate: formData.get("startDate")
                       };
-                      await axios.put(`http://localhost:8080/api/subscriptions/${editingSub.id}`, data, { headers: getApiHeaders() });
+                      await axios.put(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"}/api/subscriptions/${editingSub.id}`, data, { headers: getApiHeaders() });
                     }
                   } else if (confirmModalMode === "DELETE") {
-                    await axios.delete(`http://localhost:8080/api/subscriptions/${editingSub.id}`, { headers: getApiHeaders() });
+                    await axios.delete(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"}/api/subscriptions/${editingSub.id}`, { headers: getApiHeaders() });
                   } else if (confirmModalMode === "CANCEL") {
-                    await axios.patch(`http://localhost:8080/api/subscriptions/${editingSub.id}/status?status=CANCELLED`, null, { headers: getApiHeaders() });
+                    await axios.patch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"}/api/subscriptions/${editingSub.id}/status?status=CANCELLED`, null, { headers: getApiHeaders() });
                   } else if (confirmModalMode === "REACTIVATE") {
-                    await axios.patch(`http://localhost:8080/api/subscriptions/${editingSub.id}/status?status=ACTIVE`, null, { headers: getApiHeaders() });
+                    await axios.patch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"}/api/subscriptions/${editingSub.id}/status?status=ACTIVE`, null, { headers: getApiHeaders() });
                   }
 
                   await refetch();

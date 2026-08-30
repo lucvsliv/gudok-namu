@@ -118,25 +118,34 @@ export default function ForestPage() {
       <MainHeader title="구독 숲" showLogo={false} icon={<TreeEvergreen size={26} className="text-primary" weight="regular" />} />
 
       <div className="pt-6 pb-2 space-y-5">
-        <div className="px-6 flex justify-between items-end">
+        <motion.div 
+          className="px-6 flex justify-between items-end"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+        >
           <div>
-            <h2 className="text-2xl font-black text-zinc-900 dark:text-white mb-1">
+            <h2 className="text-2xl font-black text-zinc-900 dark:text-white mb-1 tracking-tight leading-tight">
               다함께 구독 숲을<br />가꾸어보세요
             </h2>
             <p className="text-zinc-500 font-medium text-sm">같이 구독하고 비용을 1/N로 아껴보세요.</p>
           </div>
           <Button
             onClick={() => router.push("/forest/create")}
-            className="h-12 px-4 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold gap-2 active:scale-95 transition-all"
+            className="h-12 px-4 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold gap-2 active:scale-95 transition-all shadow-none"
           >
             <TreeEvergreen size={20} weight="bold" />
             나무 심기
           </Button>
-        </div>
+        </motion.div>
 
         {/* Filter Chips */}
         {uniqueServices.length > 0 && (
-          <div className="px-6 w-full overflow-x-auto no-scrollbar py-1">
+          <motion.div 
+            className="px-6 w-full overflow-x-auto no-scrollbar py-1"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+          >
             <div className="flex items-center gap-2 w-max">
               <button
                 onClick={() => setSelectedService(null)}
@@ -164,7 +173,7 @@ export default function ForestPage() {
                 </button>
               ))}
             </div>
-          </div>
+          </motion.div>
         )}
 
         <div className="px-6">

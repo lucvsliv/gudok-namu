@@ -7,7 +7,8 @@ const withPWA = withPWAInit({
 });
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // 모바일 기기(동일 와이파이 환경)에서 HMR 및 JS 리소스 로드를 허용하기 위한 설정
+  allowedDevOrigins: ['192.168.0.16'],
 };
 
 export default withPWA(nextConfig);

@@ -35,7 +35,7 @@ export default function DashboardPage() {
   const { data: subscriptions, isLoading } = useQuery<Subscription[]>({
     queryKey: ["subscriptions"],
     queryFn: async () => {
-      const response = await axios.get("http://localhost:8080/api/subscriptions", {
+      const response = await axios.get(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"}/api/subscriptions`, {
         headers: getApiHeaders()
       });
       return response.data;
@@ -45,7 +45,7 @@ export default function DashboardPage() {
   const { data: monthlyStats } = useQuery<any[]>({
     queryKey: ["monthlyStats"],
     queryFn: async () => {
-      const response = await axios.get("http://localhost:8080/api/stats/monthly", {
+      const response = await axios.get(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"}/api/stats/monthly`, {
         headers: getApiHeaders()
       });
       return response.data;

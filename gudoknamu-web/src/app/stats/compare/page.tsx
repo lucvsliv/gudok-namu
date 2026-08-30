@@ -28,7 +28,7 @@ export default function CompareStatsPage() {
   const { data: subscriptions, isLoading } = useQuery<Subscription[]>({
     queryKey: ["subscriptions"],
     queryFn: async () => {
-      const response = await axios.get("http://localhost:8080/api/subscriptions", {
+      const response = await axios.get(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"}/api/subscriptions`, {
         headers: getApiHeaders()
       });
       return response.data;
@@ -38,7 +38,7 @@ export default function CompareStatsPage() {
   const { data: compareStats, isLoading: isStatsLoading } = useQuery<{ nationalAverage: number, peerAverage: number }>({
     queryKey: ["compareStats"],
     queryFn: async () => {
-      const response = await axios.get("http://localhost:8080/api/stats/compare", {
+      const response = await axios.get(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"}/api/stats/compare`, {
         headers: getApiHeaders()
       });
       return response.data;

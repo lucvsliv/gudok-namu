@@ -10,7 +10,7 @@ from langchain_openai import ChatOpenAI
 from langchain_core.messages import HumanMessage, AIMessage
 from dotenv import load_dotenv
 
-load_dotenv()
+from app.dom_agent import analyze_dom_for_action
 
 from app.tools import get_user_subscriptions, cancel_subscription, detect_subscriptions_logic, analyze_screenshot_logic
 from langchain.agents import AgentExecutor, create_tool_calling_agent
@@ -111,7 +111,18 @@ async def analyze_screenshot(file: UploadFile = File(...)):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+class DomActionRequest(BaseModel):
+    url: str
+    dom_html: str
+    goal: str
 
+@app.post("/api/agent/dom-action")
+async def dom_action(request: DomActionRequest):
+    try:
+        result = analyze_dom_for_action(request.url, request.dom_html, request.goal)
+        return result
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 
 if __name__ == "__main__":
     import uvicorn

@@ -40,6 +40,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="min-h-full bg-slate-50 dark:bg-zinc-900">
         <div className="mx-auto flex h-[100dvh] max-w-md flex-col bg-primary/5 shadow-2xl relative overflow-hidden ring-1 ring-zinc-200 dark:ring-zinc-800">

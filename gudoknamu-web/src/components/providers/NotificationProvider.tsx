@@ -19,7 +19,7 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
       }
     }
     
-    const sse = new EventSource(`http://localhost:8080/api/notifications/subscribe?userEmail=${encodeURIComponent(userEmail)}`);
+    const sse = new EventSource(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"}/api/notifications/subscribe?userEmail=${encodeURIComponent(userEmail)}`);
 
     sse.addEventListener("init", (event) => {
       console.log("SSE Init:", event.data);
